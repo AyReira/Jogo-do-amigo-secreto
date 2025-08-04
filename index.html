@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicativo web para sortear amigo secreto de forma fácil e divertida">
+    <meta name="keywords" content="amigo secreto, sorteio, diversão, natal, festa">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;700;900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <title>Amigo Secreto - Sorteio Online</title>
+</head>
+
+<body>
+    <main class="main-content">
+        <header class="header-banner">
+            <h1 class="main-title">Amigo Secreto</h1>
+            <img src="assets/amigo-secreto.png" alt="Ilustração de pessoas trocando presentes no amigo secreto" loading="lazy">
+        </header>
+        
+        <section class="input-section" aria-label="Área de controle do sorteio">
+            <h2 class="section-title">Digite o nome dos seus amigos</h2>
+            
+            <form class="input-form" role="form" aria-label="Adicionar participantes">
+                <div class="input-wrapper">
+                    <label for="amigo" class="visually-hidden">Nome do participante</label>
+                    <input 
+                        type="text" 
+                        id="amigo" 
+                        class="input-name" 
+                        placeholder="Digite um nome"
+                        autocomplete="off"
+                        maxlength="50"
+                        required
+                        aria-describedby="input-help"
+                    >
+                    <button type="submit" class="button-add" aria-label="Adicionar participante à lista">
+                        <span aria-hidden="true">+</span>
+                        Adicionar
+                    </button>
+                </div>
+                <div id="input-help" class="visually-hidden">Digite o nome de um participante e clique em adicionar</div>
+            </form>
+           
+            <div class="participants-container">
+                <h3 class="participants-title visually-hidden">Lista de participantes</h3>
+                <ul id="listaAmigos" class="name-list" role="list" aria-label="Participantes adicionados"></ul>
+            </div>
+
+            <div class="results-container">
+                <h3 class="results-title visually-hidden">Resultado do sorteio</h3>
+                <div id="resultado" class="result-list" role="region" aria-live="polite" aria-label="Resultado do sorteio"></div>
+            </div>
+
+            <div class="button-container" role="group" aria-label="Opções de sorteio">
+                <button 
+                    type="button" 
+                    class="button-draw button-single" 
+                    data-action="single-draw"
+                    aria-label="Sortear um participante aleatório"
+                    disabled
+                >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    Sortear um amigo
+                </button>
+                
+                <button 
+                    type="button" 
+                    class="button-draw button-complete" 
+                    data-action="complete-draw"
+                    aria-label="Fazer sorteio completo do amigo secreto"
+                    disabled
+                >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Sorteio Completo
+                </button>
+                
+                <button 
+                    type="button" 
+                    class="button-clear" 
+                    data-action="clear-list"
+                    aria-label="Limpar toda a lista de participantes"
+                    disabled
+                >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                    Limpar Lista
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
